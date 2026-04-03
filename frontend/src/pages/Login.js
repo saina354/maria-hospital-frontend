@@ -19,8 +19,6 @@ export default function Login({ onRegister }) {
     } finally { setLoading(false); }
   };
 
-  const quickLogin = (email, password) => { setForm({ email, password }); };
-
   return (
     <div className="login-page">
       <div className="login-left">
@@ -68,19 +66,6 @@ export default function Login({ onRegister }) {
           <button onClick={onRegister} style={{ width: '100%', padding: 10, border: '1px solid #e2e8f0', borderRadius: 8, background: 'white', cursor: 'pointer', fontSize: 14, color: '#374151' }}>
             New patient? <strong style={{ color: '#0ea5e9' }}>Register here</strong>
           </button>
-          <div style={{ marginTop: 24, padding: 16, background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: 12, fontWeight: 600, color: '#374151', marginBottom: 10 }}>Quick Login (Demo)</div>
-            {[
-              ['👑 Admin', 'admin@mariahospital.com', 'Admin@123'],
-              ['👨‍⚕️ Doctor', 'rahul.sharma@mariahospital.com', 'Doctor@123'],
-              ['📋 Reception', 'reception@mariahospital.com', 'Staff@123'],
-              ['🧑 Patient', 'rajesh@example.com', 'Patient@123'],
-            ].map(([label, email, pass]) => (
-              <button key={label} onClick={() => quickLogin(email, pass)} style={{ display: 'block', width: '100%', padding: '6px 10px', marginBottom: 4, background: 'white', border: '1px solid #e2e8f0', borderRadius: 6, cursor: 'pointer', fontSize: 12, textAlign: 'left', color: '#374151' }}>
-                {label} — {email}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
     </div>
